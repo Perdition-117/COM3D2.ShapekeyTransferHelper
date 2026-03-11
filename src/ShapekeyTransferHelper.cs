@@ -41,7 +41,7 @@ public partial class ShapekeyTransferHelper : BaseUnityPlugin {
 		_configBlenderPath.SettingChanged += (o, e) => CheckPaths();
 		_configUseBlendFile.SettingChanged += (o, e) => CheckPaths();
 
-		_window = new GuiWindow(0, WindowFunction, 550, 500, "Shapekey Transfer Helper");
+		_window = new GuiWindow(MyPluginInfo.PLUGIN_NAME.GetHashCode(), WindowFunction, 550, 500, "Shapekey Transfer Helper");
 
 		for (var i = 0; TBody.m_strDefSlotName[i] != "end"; i += TBody.strSlotNameItemCnt) {
 			BodySlots.Add(TBody.m_strDefSlotName[i]);
