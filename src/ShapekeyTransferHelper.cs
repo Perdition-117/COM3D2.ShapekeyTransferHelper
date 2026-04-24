@@ -110,12 +110,12 @@ public partial class ShapekeyTransferHelper : BaseUnityPlugin {
 		var args = new string[] {
 			"--background",
 			"--python-exit-code 1",
-			$"--python {ScriptPath}",
+			$"--python \"{ScriptPath}\"",
 			"--",
 			command,
 			shapekeys != null ? string.Join(" ", shapekeys.Select(e => $"--shapekeys {e}").ToArray()) : string.Empty,
-			sourcePath,
-			targetPath,
+			$"\"{sourcePath}\"",
+			$"\"{targetPath}\"",
 		};
 
 		var process = new Process {
