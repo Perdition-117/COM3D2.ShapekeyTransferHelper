@@ -29,11 +29,12 @@ jobs:
 
       - name: Create package
         run: |
-          $projectName = dotnet msbuild -getProperty:MSBuildProjectName src
+          $assemblyName = dotnet msbuild -getProperty:AssemblyName src
           Set-Location src\build
-          New-Item -Type Directory $projectName
-          Move-Item "$projectName.dll", shapekey_transfer.py $projectName
-          Compress-Archive -DestinationPath $env:ARCHIVE_PATH -Path $projectName
+          $pluginDirectory = "BepInEx\plugins\ShapekeyTransferHelper"
+          New-Item -Type Directory $pluginDirectory
+          Move-Item "$assemblyName.dll", shapekey_transfer.py $pluginDirectory
+          Compress-Archive -DestinationPath $env:ARCHIVE_PATH -Path BepInEx
 
       - name: Release
         uses: softprops/action-gh-release@v2

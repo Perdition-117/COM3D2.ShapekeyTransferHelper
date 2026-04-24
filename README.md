@@ -26,4 +26,4 @@ Settings are stored in `BepInEx\config\dev.meido.com3d2.shapekeytransferhelper.c
 
 ## Installing
 
-Download the latest version from [the release page](../../releases/latest). Extract the archive contents into `BepInEx\plugins`. Make sure to leave the files in the ShapekeyTransferHelper subfolder.
+Download the latest version from [the release page](../../releases/latest). Extract the archive contents into the root of your game directory. Make sure to keep `ShapekeyTransferHelper.dll` and `shapekey_transfer.py` in the same folder.
